@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Citizen</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link href="../shared/css/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <!-- GOVERNMENT HEADER -->
+  <header class="gov-header text-white">
+    <div class="container py-2">
+      <div class="row align-items-center">
+        <div class="col-auto">
+          <img src="../shared/images/emblem.png" alt="Sri Lanka" width="60" class="me-3">
+        </div>
+        <div class="col">
+          <h1 class="h4 mb-0">
+            National Digital Identity System
+            <small class="d-block fs-6">
+            ජාතික ඩිජිටල් හැඳුනුම්පත් ක්‍රමය | தேசிய டிஜிட்டல் அடையாள அட்டை
+            </small>
+          </h1>
+        </div>
+        <div class="col-auto text-end">
+          <img src="../shared/images/drrp-logo.png" alt="DRRP" height="50">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: var(--sl-blue);">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="dashboard.html">
+        <i class="fas fa-user-circle me-2"></i>Admin Portal
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#citizenNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="citizenNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="register.html">Register</a></li>
+          <li class="nav-item"><a class="nav-link" href="status.html">Status</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fas fa-globe"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item active" href="#">English</a></li>
+              <li><a class="dropdown-item" href="#">සිංහල</a></li>
+              <li><a class="dropdown-item" href="#">தமிழ்</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-warning" href="../index.html">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow">
+          <div class="card-header bg-white">
+            <h4 class="mb-0">Edit Citizen</h4>
+          </div>
+          <div class="card-body">
+<form id="editCitizenForm">
+  <div class="row g-3">
+
+    <div class="col-md-6">
+      <label class="form-label">First Name</label>
+      <input type="text" id="firstName" class="form-control form-control-lg" required>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Last Name</label>
+      <input type="text" id="lastName" class="form-control form-control-lg" required>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      <input type="email" id="email" class="form-control form-control-lg" required>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Phone</label>
+      <input type="text" id="phone" class="form-control form-control-lg" required>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Occupation</label>
+      <input type="text" id="occupation" class="form-control form-control-lg" required>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Blood Group</label>
+      <input type="text" id="bloodGroup" class="form-control form-control-lg">
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Nationality</label>
+      <input type="text" id="nationality" class="form-control form-control-lg">
+    </div>
+
+    <div class="col-12 mt-4">
+      <button type="submit" class="btn btn-warning btn-lg px-5">Update</button>
+      <a href="dashboard.html" class="btn btn-secondary btn-lg px-5">Cancel</a>
+    </div>
+
+  </div>
+</form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const ndi = params.get("ndi");   // read ?ndi=xxxx from URL
+
+// Load citizen info into form
+$(document).ready(function() {
+    if (!ndi) {
+        alert("No citizen selected!");
+        window.location.href = "dashboard.html";
+        return;
+    }
+
+    $.ajax({
+        url: "http://localhost:3000/api/citizens/ndi/" + ndi,
+        method: "GET",
+        success: function(response) {
+            const c = response.data;
+
+            $("#firstName").val(c.FirstName);
+            $("#lastName").val(c.LastName);
+            $("#email").val(c.Email);
+            $("#phone").val(c.Phone);
+            $("#occupation").val(c.Occupation.join(", "));
+            $("#bloodGroup").val(c.Blood_Group);
+            $("#nationality").val(c.Nationality);
+        },
+        error: function() {
+            alert("Citizen not found!");
+            window.location.href = "dashboard.html";
+        }
+    });
+});
+</script>
+
+<script>
+$("#editCitizenForm").submit(function(e) {
+    e.preventDefault();
+
+    const updatedData = {
+        FirstName: $("#firstName").val(),
+        LastName: $("#lastName").val(),
+        Email: $("#email").val(),
+        Phone: $("#phone").val(),
+        Occupation: $("#occupation").val().split(",").map(o => o.trim()),
+        Blood_Group: $("#bloodGroup").val(),
+        Nationality: $("#nationality").val()
+    };
+
+    $.ajax({
+        url: "http://localhost:3000/api/citizens/" + ndi,
+        method: "PUT",
+        contentType: "application/json",
+        data: JSON.stringify(updatedData),
+        success: function() {
+            alert("Citizen updated successfully!");
+            window.location.href = "dashboard.html";
+        },
+        error: function(xhr) {
+            alert("Update failed: " + xhr.responseJSON.message);
+        }
+    });
+});
+</script>
+
+  <!-- FOOTER -->
+  <footer class="gov-footer text-white mt-auto">
+    <div class="container py-4 text-center">
+      <img src="../shared/images/drrp-logo.png" alt="DRRP" height="60">
+      <p class="mb-1 fw-bold">Department for Registration of Persons</p>
+      <p class="mb-0 small">Hotline: <a href="tel:1919" class="text-gold">1919</a></p>
+      <p class="mb-0 small">© 2025 Government of Sri Lanka</p>
+    </div>
+  </footer>
+
+</body>
+</html>

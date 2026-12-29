@@ -1,0 +1,333 @@
+/* ============================================= */
+/* SRI LANKA NDI SYSTEM - OFFICIAL STYLES        */
+/* Department for Registration of Persons        */
+/* ============================================= */
+
+:root {
+  --sl-blue: #003893;     /* Official Sri Lanka Blue */
+  --sl-gold: #D4AF37;     /* Lion Gold */
+  --sl-red: #BE0A2C;      /* National Red */
+  --sl-bg: #f8f9fa;
+  --sl-text: #212529;
+}
+
+body {
+  font-family: 'Roboto', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+  background: var(--sl-bg);
+  color: var(--sl-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.gov-header {
+  background: linear-gradient(135deg, var(--sl-blue), #002a6b);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.gov-header h1 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.gov-header small {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* Footer */
+.gov-footer {
+  background: #1a1a1a;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.gov-footer p {
+  margin: 0;
+}
+
+.gov-footer a {
+  color: var(--sl-gold);
+  text-decoration: none;
+}
+
+.gov-footer a:hover {
+  color: white;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--sl-blue);
+  border: none;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: #002a6b;
+}
+
+/* Cards */
+.card {
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+/* ADD TO EXISTING style.css */
+
+.text-gold { color: var(--sl-gold) !important; }
+.text-gold:hover { color: #f1c40f !important; }
+
+.btn-warning {
+  background: var(--sl-gold);
+  border: none;
+  color: #000;
+  font-weight: 600;
+}
+
+.btn-warning:hover {
+  background: #e6c200;
+  color: #000;
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(0,56,147,0.9), rgba(0,40,100,0.8));
+}
+
+/* === REGISTRATION FORM STYLES === */
+.form-control-lg,
+.form-select-lg {
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--sl-blue);
+  box-shadow: 0 0 0 0.25rem rgba(0, 56, 147, 0.25);
+}
+
+.was-validated .form-control:invalid,
+.was-validated .form-control:invalid:focus {
+  border-color: var(--sl-red);
+  box-shadow: 0 0 0 0.25rem rgba(190, 10, 44, 0.25);
+}
+
+.btn-success {
+  background: #28a745;
+  border: none;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.btn-success:hover {
+  background: #218838;
+}
+
+/* Alert Success */
+.alert-success {
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+}
+
+/* === STATUS PAGE STYLES === */
+#ndiInput {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+  font-size: 1.5rem;
+}
+
+.badge {
+  padding: 0.5em 1em;
+  font-size: 0.9rem;
+}
+
+.bg-light .border {
+  background: #f8f9fa !important;
+}
+
+/* Status icons */
+.fa-check-circle { color: #28a745; }
+.fa-clock { color: #ffc107; }
+
+/* === ADMIN ADD CITIZEN STYLES === */
+#ndiId {
+  font-family: 'Courier New', monospace;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  background: #e9ecef;
+}
+
+.input-group .btn {
+  border-radius: 0 12px 12px 0;
+}
+
+.btn-success {
+  background: #28a745;
+  border: none;
+  border-radius: 12px;
+}
+
+.btn-success:hover {
+  background: #218838;
+}
+
+.alert-success {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+}
+
+/* === ADMIN DASHBOARD STYLES === */
+.card {
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+
+code {
+  background: #e9ecef;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.table th {
+  font-weight: 600;
+  color: var(--sl-blue);
+  border-top: none;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+}
+
+#searchTable {
+  max-width: 250px;
+}
+
+.btn-sm i {
+  font-size: 0.9rem;
+}
+
+/* === ADMIN EDIT CITIZEN STYLES === */
+.bg-light .form-control[readonly] {
+  background-color: #f8f9fa !important;
+  color: #495057;
+  font-weight: 600;
+}
+
+.btn-warning {
+  background: var(--sl-gold);
+  border: none;
+  color: #000;
+  font-weight: 600;
+}
+
+.btn-warning:hover {
+  background: #e6c200;
+  color: #000;
+}
+
+.btn-outline-warning,
+.btn-outline-success,
+.btn-outline-danger {
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.btn-check:checked + .btn-outline-warning {
+  background: var(--sl-gold);
+  color: #000;
+}
+
+.btn-check:checked + .btn-outline-success {
+  background: #28a745;
+  color: white;
+}
+
+.btn-check:checked + .btn-outline-danger {
+  background: var(--sl-red);
+  color: white;
+}
+
+.alert-success {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+}
+
+/* === ADMIN SEARCH STYLES === */
+#searchInput {
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+}
+
+#searchField {
+  border-radius: 12px;
+}
+
+.table-primary {
+  background: var(--sl-blue) !important;
+  color: white;
+}
+
+.table-primary th {
+  border: none;
+  font-weight: 600;
+}
+
+code {
+  background: #e9ecef;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.badge {
+  font-weight: 500;
+}
+
+:root {
+  --sl-blue: #003893;
+  --sl-gold: #FFB81C;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+.gov-header {
+  background: linear-gradient(135deg, #003893 0%, #0052cc 100%);
+}
+
+.gov-footer {
+  background: #1a1a1a;
+}
+
+.text-gold {
+  color: var(--sl-gold) !important;
+}
+
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
